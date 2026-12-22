@@ -19,6 +19,7 @@ services:
       MAX_OUTPUT_TOKENS: ${MAX_OUTPUT_TOKENS:-512}
     ports:
       - "8000:8000"
+    restart: unless-stopped
     volumes:
       - model_cache:/app/models
     depends_on:
@@ -35,6 +36,7 @@ services:
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-ask}:${POSTGRES_PASSWORD:-ask}@db:5432/${POSTGRES_DB:-ask_the_docs}?sslmode=disable
       REDIS_URL: redis://redis:6379/0
+    restart: unless-stopped
     volumes:
       - model_cache:/app/models
     depends_on:
@@ -64,6 +66,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-ask_the_docs}
     ports:
       - "${POSTGRES_PORT:-55432}:5432"
+    restart: unless-stopped
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -79,6 +82,7 @@ services:
 
   redis:
     image: redis:7-alpine
+    restart: unless-stopped
     volumes:
       - redis_data:/data
     healthcheck:
